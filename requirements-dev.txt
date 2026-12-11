@@ -1,0 +1,3 @@
+-r requirements.txt
+flake8==7.1.2
+pep8-naming==0.14.1

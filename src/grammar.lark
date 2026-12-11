@@ -1,0 +1,36 @@
+start: declaration* value
+declaration: name ":=" value ";"
+
+?value: SCIENTIFIC -> number
+      | STRING     -> string
+      | array
+      | dictionary
+      | calculation
+
+array: "({" [value ("," value)*] "})"
+dictionary: TABLE "(" [entry ("," entry)*] ")"
+entry: name "=>" value
+
+?calculation: "?[" expression "]"
+?expression: PLUS operand operand -> addition
+           | MIN operand+          -> minimum
+           | reference
+
+?operand: SCIENTIFIC -> number
+        | INTEGER    -> number
+        | reference
+        | calculation
+
+reference: name
+?name: NAME | TABLE | MIN
+
+TABLE: "table"
+MIN: "min"
+PLUS: "+"
+NAME: /[a-z]+/
+SCIENTIFIC.2: /[+-]?\d+\.?\d*[eE][+-]?\d+(?![\w.])/
+INTEGER: /[+-]?\d+(?![\w.])/
+STRING: /'[^'\r\n]*'/
+
+%import common.WS
+%ignore WS

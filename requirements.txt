@@ -1,0 +1,2 @@
+lark==1.2.2
+simplejson==3.20.2
